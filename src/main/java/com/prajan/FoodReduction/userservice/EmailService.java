@@ -26,7 +26,7 @@ public class EmailService {
                         "Food Name: " + donation.getFoodName() + "\n" +
                         "Food Type: " + donation.getFoodType() + "\n" +
                         "Quantity: " + donation.getQuantity() + "\n" +
-                        "Address: " + donation.getDonor().getAddress() + "\n" +
+                        "Address: " + donation.getDonorAddress() + "\n" +
                         "Expiry Time: " + donation.getExpiryTime()
         );
 
@@ -42,6 +42,12 @@ public class EmailService {
 
         SimpleMailMessage message = new SimpleMailMessage();
 
+        String mapLink =
+                "https://www.google.com/maps?q="
+                        + donation.getLatitude()
+                        + ","
+                        + donation.getLongitude();
+
         message.setTo(to);
         message.setSubject("New Pickup Assigned");
 
@@ -53,6 +59,8 @@ public class EmailService {
                         "Quantity: " + donation.getQuantity() + "\n" +
                         "Pickup Address: " + donation.getDonor().getAddress() + "\n" +
                         "Expiry Time: " + donation.getExpiryTime() + "\n\n" +
+                        "Open Location:\n" +
+                        mapLink+"\n\n"+
                         "Please collect and deliver the food safely."
         );
 

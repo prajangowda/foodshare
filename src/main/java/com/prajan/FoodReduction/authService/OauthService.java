@@ -8,8 +8,10 @@ import com.prajan.FoodReduction.model.CustomUserDetails;
 import com.prajan.FoodReduction.model.UserIn;
 import com.prajan.FoodReduction.repository.UserInRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
 @Component
 public class OauthService {
@@ -30,6 +32,13 @@ public class OauthService {
         String providerId = jwtservice.extractProviderId(oauth2User, registrationId);
 
         UserIn user = userRepo.findByProviderIdAndProvider(providerId, providerType).orElse(null);
+
+        if ( user!= null && !user.isActive()) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Account disabled by admin"
+            );
+        }
 
         if (user == null && email != null) {
             user = userRepo.findByEmail(email).orElse(null);

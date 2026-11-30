@@ -11,12 +11,14 @@ import com.prajan.FoodReduction.repository.UserInRepository;
 import com.prajan.FoodReduction.repository.VolunteerRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
 @Service
@@ -61,7 +63,15 @@ public class AuthService {
             );
 
 
+
             UserIn user =userInRepository.findByEmail(LoginDto.getEmail()).orElse(null);
+
+        if (!user.isActive()) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Account disabled by admin"
+            );
+        }
 
             CustomUserDetails userPrincipal =
                     (CustomUserDetails) authentication.getPrincipal();
@@ -91,7 +101,8 @@ public class AuthService {
                 .email(signupdto.getEmail())
                 .password(passwordEncoder.encode(signupdto.getPassword()))
                 .provider(provider.EMAIL)
-                .role(Role.USER) // important
+                .role(Role.USER)
+                .active(true)
                 .build();
 
         userRepo.save(user);

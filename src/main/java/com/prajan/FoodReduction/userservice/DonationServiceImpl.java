@@ -19,6 +19,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 
 @Service
@@ -51,10 +52,29 @@ public class DonationServiceImpl implements DonationService {
                 .description(request.getDescription())
                 .expiryTime(request.getExpiryTime())
                 .servesPeople(request.getServesPeople())
-                .donorAddress(donor.getAddress())
+                .imageUrl(request.getImageUrl())
+
+                .donorAddress(
+                        request.getDonorAddress() != null
+                                ? request.getDonorAddress()
+                                : donor.getAddress()
+                )
+
+                .latitude(
+                        request.getLatitude() != null
+                                ? request.getLatitude()
+                                : donor.getLatitude()
+                )
+
+                .longitude(
+                        request.getLongitude() != null
+                                ? request.getLongitude()
+                                : donor.getLongitude()
+                )
+
                 .foodType(request.getFoodType())
                 .status(DonationStatus.AVAILABLE)
-                .createdAt(LocalDateTime.now())
+                .createdAt(LocalDateTime.now(ZoneOffset.UTC))
                 .donor(donor)
                 .build();
 
@@ -69,13 +89,13 @@ public class DonationServiceImpl implements DonationService {
         for (NGO ngo : ngos) {
 
             double distance = DistanceUtil.calculateDistance(
-                    saved.getDonor().getLatitude(),
-                    saved.getDonor().getLongitude(),
+                    saved.getLatitude(),
+                    saved.getLongitude(),
                     ngo.getLatitude(),
                     ngo.getLongitude()
             );
 
-            if (distance <= 10) {
+            if (distance <=10) {
 
                 emailService.sendDonationEmail(
                         ngo.getUser().getEmail(),
@@ -101,7 +121,35 @@ public class DonationServiceImpl implements DonationService {
                 .toList();
     }
 
+    @Override
+    public List<DonationResponse> admingetMyDonations() {
+
+        List<Donation> donations = donationRepository.findAll();
+
+        return donations.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
     private DonationResponse mapToResponse(Donation donation) {
+        String ngoPhone = null;
+        String ngoName = null;
+        if (donation.getAcceptedByNgo() != null) {
+            ngoPhone = donation.getAcceptedByNgo().getNgophone();
+            ngoName = donation.getAcceptedByNgo().getNgoName();
+        }
+
+        String donorName = null;
+        String donorPhone = null;
+        if (donation.getDonor() != null) {
+            donorName = donation.getDonor().getName();
+            donorPhone = donation.getDonor().getPhone();
+        }
+
+        String volunteerName = null;
+        if (donation.getAssignedVolunteer() != null) {
+            volunteerName = donation.getAssignedVolunteer().getName();
+        }
 
         return DonationResponse.builder()
                 .id(donation.getId())
@@ -113,6 +161,14 @@ public class DonationServiceImpl implements DonationService {
                 .foodType(donation.getFoodType())
                 .status(donation.getStatus())
                 .createdAt(donation.getCreatedAt())
+                .imageUrl(donation.getImageUrl())
+                .ngoPhone(ngoPhone)
+                .ngoName(ngoName)
+                .deliveryAddress(donation.getDeliveryAddress())
+                .donorAddress(donation.getDonorAddress())
+                .donorName(donorName)
+                .donorPhone(donorPhone)
+                .assignedVolunteerName(volunteerName)
                 .build();
     }
 }

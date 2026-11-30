@@ -10,4 +10,6 @@ public interface DonationService {
     DonationResponse createDonation(CreateDonationRequest request);
 
     List<DonationResponse> getMyDonations(String email);
+
+    List<DonationResponse>  admingetMyDonations();
 }

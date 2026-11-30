@@ -1,8 +1,11 @@
 package com.prajan.FoodReduction.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.List;
 
 @Entity
 @Getter
@@ -31,9 +34,10 @@ public class NGO {
     private Double latitude;
     private Double longitude;
 
-    // Capacity / Preference
-
-
     // Status
     private boolean isApproved; // admin approval
+
+    @OneToMany(mappedBy = "acceptedByNgo")
+    @JsonManagedReference
+    private List<Donation> donations;
 }

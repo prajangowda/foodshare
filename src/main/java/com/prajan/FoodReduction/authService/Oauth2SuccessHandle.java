@@ -2,12 +2,10 @@ package com.prajan.FoodReduction.authService;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.prajan.FoodReduction.DTO.LoginResponse;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -24,10 +22,8 @@ public class Oauth2SuccessHandle implements AuthenticationSuccessHandler {
 
     private  final ObjectMapper objectMapper;
 
-
     public Oauth2SuccessHandle(ObjectMapper objectMapper) {
         this.objectMapper = objectMapper;
-
     }
 
     @Override

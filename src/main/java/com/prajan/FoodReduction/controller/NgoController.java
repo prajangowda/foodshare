@@ -34,12 +34,12 @@ public class NgoController {
             Authentication authentication
     ) {
 
-        ngoService.acceptDonation(
+        String message =ngoService.acceptDonation(
                 donationId,
                 authentication.getName()
         );
 
-        return ResponseEntity.ok("Donation accepted successfully");
+        return ResponseEntity.ok(message);
     }
 
     /* GET NGO ACCEPTED DONATIONS */

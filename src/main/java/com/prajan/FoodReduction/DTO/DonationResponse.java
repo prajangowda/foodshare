@@ -1,5 +1,6 @@
 package com.prajan.FoodReduction.DTO;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.prajan.FoodReduction.enums.DonationStatus;
 import com.prajan.FoodReduction.enums.FoodType;
 import lombok.Builder;
@@ -20,6 +21,7 @@ public class DonationResponse {
 
     private String description;
 
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime expiryTime;
 
     private Integer servesPeople;
@@ -28,6 +30,7 @@ public class DonationResponse {
 
     private DonationStatus status;
 
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime createdAt;
 
     private String donorAddress;
@@ -43,4 +46,6 @@ public class DonationResponse {
     private String ngoName;
 
     private String ngoPhone;
+
+    private String imageUrl;
 }

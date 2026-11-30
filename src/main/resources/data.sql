@@ -1,4 +1,10 @@
---INSERT INTO user_in (email, password, role) VALUES
---('admin@gmail.com', '123', 'ADMIN'),
---('ngo@gmail.com', '$2a$10$REAL_HASH_HERE', 'NGO'),
---('volunteer@gmail.com', '$2a$10$REAL_HASH_HERE', 'VOLUNTEER');
+INSERT INTO user_in
+(email, password, provider, role, profile_completed)
+VALUES
+(
+'admin@gmail.com',
+'$2a$10$w2y4y2Ti5k9OyDy0BMIwWezNPEQu8rm9cMqLFpAZm6Bers1/4NUB.',
+'EMAIL',
+'ADMIN',
+true
+);

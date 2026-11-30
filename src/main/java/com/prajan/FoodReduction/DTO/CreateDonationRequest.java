@@ -20,4 +20,12 @@ public class CreateDonationRequest {
     private Integer servesPeople;
 
     private FoodType foodType;
+
+    private Double latitude;
+
+    private Double longitude;
+
+    private String donorAddress;
+
+    private String imageUrl;
 }

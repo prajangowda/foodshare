@@ -32,16 +32,19 @@ public class UserIn {
 
     private boolean profileCompleted = false;
 
+    @Column(nullable = false)
+    private boolean active = true;
+
     @JsonIgnore
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL ,orphanRemoval = true)
     private Donor donor;
 
     @JsonIgnore
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL,orphanRemoval = true)
     private Volunteer volunteer;
 
     @JsonIgnore
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL,orphanRemoval = true)
     private NGO ngo;
 
     @Override

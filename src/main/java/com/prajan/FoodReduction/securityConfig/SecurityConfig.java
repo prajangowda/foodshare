@@ -6,6 +6,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -98,7 +99,12 @@ public class SecurityConfig {
         return provider;
     }
 
-
+    @Bean
+    CommandLineRunner runner(PasswordEncoder passwordEncoder) {
+        return args -> {
+            System.out.println(passwordEncoder.encode("admin123"));
+        };
+    }
 
 
 }

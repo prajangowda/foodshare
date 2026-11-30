@@ -103,7 +103,8 @@ public class VolunteerService {
                         );
 
         donation.setStatus(DonationStatus.DELIVERED);
-
+        Volunteer volunter= getCurrentVolunteer();
+        volunter.setAvailable(true);
         donationRepository.save(donation);
     }
 
@@ -132,36 +133,42 @@ public class VolunteerService {
     private DonationResponse mapToResponse(
             Donation donation
     ) {
+        String ngoName = null;
+        String ngoPhone = null;
+        if (donation.getAcceptedByNgo() != null) {
+            ngoName = donation.getAcceptedByNgo().getNgoName();
+            ngoPhone = donation.getAcceptedByNgo().getNgophone();
+        }
+
+        String donorName = null;
+        String donorPhone = null;
+        if (donation.getDonor() != null) {
+            donorName = donation.getDonor().getName();
+            donorPhone = donation.getDonor().getPhone();
+        }
 
         return DonationResponse.builder()
                 .id(donation.getId())
                 .foodType(donation.getFoodType())
                 .quantity(donation.getQuantity())
                 .servesPeople(donation.getServesPeople())
+                .description(donation.getDescription())
                 .createdAt(donation.getCreatedAt())
+                .expiryTime(donation.getExpiryTime())
+                .imageUrl(donation.getImageUrl())
                 .donorAddress(donation.getDonorAddress())
                 .deliveryAddress(donation.getDeliveryAddress())
                 .status(donation.getStatus())
                 .foodName(donation.getFoodName())
-                .ngoName(donation.getAcceptedByNgo().getNgoName())
-                .ngoPhone(donation.getAcceptedByNgo().getNgophone())
-                .donorName(
-                        donation.getDonor().getName()
-                )
-
-                .donorPhone(
-                        donation.getDonor().getPhone()
-                )
-
+                .ngoName(ngoName)
+                .ngoPhone(ngoPhone)
+                .donorName(donorName)
+                .donorPhone(donorPhone)
                 .assignedVolunteerName(
                         donation.getAssignedVolunteer() != null
-                                ? donation.getAssignedVolunteer()
-                                .getName()
+                                ? donation.getAssignedVolunteer().getName()
                                 : null
                 )
-
-
-
                 .build();
     }
 }

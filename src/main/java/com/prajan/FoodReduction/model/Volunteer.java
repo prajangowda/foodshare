@@ -1,6 +1,7 @@
 package com.prajan.FoodReduction.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -35,4 +36,7 @@ public class Volunteer {
     // Status
     private boolean available;
 
+    @OneToMany(mappedBy = "assignedVolunteer")
+    @JsonManagedReference
+    private List<Donation> donations;
 }
