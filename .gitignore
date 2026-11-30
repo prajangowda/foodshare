@@ -34,4 +34,4 @@ build/
 .vscode/
 
 .env
-application.yml
+application.ym
