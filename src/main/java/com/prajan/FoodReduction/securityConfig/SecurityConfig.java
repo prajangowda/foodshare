@@ -51,6 +51,10 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/test/**").permitAll()
+                        .requestMatchers(
+                                "/actuator",
+                                "/actuator/**"
+                        ).permitAll()
                         .requestMatchers("/auth/**", "/oauth2/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/volunteer/**").hasRole("VOLUNTEER")
