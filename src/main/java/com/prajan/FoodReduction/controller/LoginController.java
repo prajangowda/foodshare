@@ -40,4 +40,10 @@ public class LoginController {
     }
 
 
+    @GetMapping("/t1")
+    public String get()
+    {
+        return "active";
+    }
+
 }
